@@ -3,6 +3,7 @@ import type { TipoContrato } from './gestionar_usuarios';
 
 /** Datos laborales, solo lectura (PerfilEmpleado.java). */
 export interface PerfilEmpleado {
+  idEmpleado: number;
   especialidad: string | null;
   tipoContrato: TipoContrato;
   turno: string | null;

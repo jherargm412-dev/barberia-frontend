@@ -4,6 +4,8 @@ import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
 
 import { useEffect, useState } from 'react';
 import { obtenerError } from '../../../../shared/utils/obtenerError';
@@ -15,6 +17,9 @@ import InformacionLaboral from '../../components/configurar_perfil/InformacionLa
 import SesionesRecientes from '../../components/configurar_perfil/SesionesRecientes';
 import { useAuth } from '../../context/iniciar_sesion/useAuth';
 import type { Perfil } from '../../types/configurar_perfil';
+
+// 👇 NUEVO IMPORT (CU31) 👇
+import OpinionesBarbero from '../../../servicios_reservas/components/consultar_servicios/OpinionesBarbero';
 
 /** CU04 Configurar Perfil Personal: consultar, editar datos y cambiar contraseña. */
 export default function PerfilPage() {
@@ -30,7 +35,6 @@ export default function PerfilPage() {
 
   function alGuardar(actualizado: Perfil) {
     setPerfil(actualizado);
-    // El nombre también se muestra en la barra superior: lo actualizamos sin recargar.
     refrescarSesion().catch(() => undefined);
   }
 
@@ -51,6 +55,20 @@ export default function PerfilPage() {
         <Stack spacing={3}>
           <DatosPersonalesForm perfil={perfil} onGuardado={alGuardar} />
           {perfil.empleado && <InformacionLaboral empleado={perfil.empleado} />}
+          
+          {/* 👇 NUEVO: Si es empleado (barbero), mostramos sus calificaciones 👇 */}
+          {perfil.empleado && (
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h6" sx={{ mb: 1 }}>
+                Mi calificación
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                Esto es lo que opinan los clientes sobre tu servicio.
+              </Typography>
+              <OpinionesBarbero idBarbero={perfil.empleado.idEmpleado} />
+            </Paper>
+          )}
+          {/* 👆 FIN NUEVO 👆 */}
         </Stack>
         <Stack spacing={3}>
           <CambiarContrasenaForm />

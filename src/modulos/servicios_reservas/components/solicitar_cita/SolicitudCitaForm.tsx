@@ -51,13 +51,15 @@ import {
 import { resumenDia, useDiasDisponibles } from '../../utils/solicitar_cita/useDiasDisponibles';
 import HorasLibresGrid from '../consultar_disponibilidad/HorasLibresGrid';
 
+// 👇 NUEVO IMPORT (CU31) 👇
+import OpinionesBarbero from '../consultar_servicios/OpinionesBarbero';
+
 /** Nombre y teléfono de quien reserva sin cuenta (CU12 invitado). */
 export interface ContactoInvitado {
   nombre: string;
   telefono: string;
 }
 
-// De dónde salen los datos: rutas públicas para el invitado, las de la sesión para el cliente con cuenta.
 const FUENTES_CON_CUENTA = {
   barberos: listarBarberosDelServicio,
   disponibilidad: consultarDisponibilidad,
@@ -67,7 +69,6 @@ const FUENTES_INVITADO = {
   disponibilidad: consultarDisponibilidadPublica,
 };
 
-/** Días que se ven a la vez en la fila de fechas. */
 const DIAS_VISIBLES = 14;
 
 type Paso = 'servicio' | 'barbero' | 'fecha' | 'datos' | 'resumen';
@@ -80,20 +81,12 @@ const NOMBRES_PASO: Record<Paso, string> = {
 };
 
 interface Props {
-  /** Servicio ya elegido en el catálogo (CU13), si viene de ahí: se empieza por el barbero. */
   servicioInicial?: number;
-  /**
-   * Sin cuenta: agrega el paso de nombre y teléfono y usa las rutas públicas (barberos y horas libres).
-   * Con cuenta (por defecto) el cliente se toma de la sesión.
-   */
   invitado?: boolean;
-  /** Sin cuenta: "Inicia sesión" del paso de datos. */
   onIniciarSesion?: () => void;
-  /** Envía la solicitud al backend. Si lanza un error, el formulario lo muestra y conserva lo elegido. */
   onGuardar: (datos: SolicitarCitaRequest, contacto?: ContactoInvitado) => Promise<void>;
 }
 
-/** Tarjeta que se elige con un clic (servicio o barbero); la elegida queda con borde de color. */
 function TarjetaOpcion({
   elegida,
   deshabilitada,
@@ -121,7 +114,6 @@ function TarjetaOpcion({
   );
 }
 
-/** "Carlos Mamani" → "CM" */
 function iniciales(nombre: string) {
   return nombre
     .split(' ')
@@ -131,7 +123,6 @@ function iniciales(nombre: string) {
     .join('');
 }
 
-/** "2026-10-16" → { semana: "vie", dia: 16, mes: "oct" } */
 function partesFecha(fecha: string) {
   const [a, m, d] = fecha.split('-').map(Number);
   const fechaLocal = new Date(a, m - 1, d);
@@ -159,11 +150,6 @@ function FilaResumen({ etiqueta, valor, fuerte }: { etiqueta: string; valor: str
   );
 }
 
-/**
- * CU12 por pasos: servicio → barbero → fecha y hora libre (CU10) → [nombre y teléfono si no tiene cuenta] →
- * resumen con la política del anticipo. Al confirmar se crea la cita PENDIENTE y la página lleva al pago (CU14).
- * No se escriben horas a mano: solo se pueden pedir horarios que de verdad están libres.
- */
 export default function SolicitudCitaForm({ servicioInicial, invitado = false, onIniciarSesion, onGuardar }: Props) {
   const fuentes = invitado ? FUENTES_INVITADO : FUENTES_CON_CUENTA;
   const pasos: Paso[] = invitado
@@ -179,7 +165,6 @@ export default function SolicitudCitaForm({ servicioInicial, invitado = false, o
   const [contacto, setContacto] = useState<ContactoInvitado>({ nombre: '', telefono: '' });
   const [erroresContacto, setErroresContacto] = useState<Partial<ContactoInvitado>>({});
   const [servicios, setServicios] = useState<ServicioCatalogo[] | null>(null);
-  // null = cargando (o sin servicio); [] = ningún barbero lo presta.
   const [barberos, setBarberos] = useState<BarberoDisponible[] | null>(null);
   const [desde, setDesde] = useState(hoy);
   const [version, setVersion] = useState(0);
@@ -189,23 +174,19 @@ export default function SolicitudCitaForm({ servicioInicial, invitado = false, o
 
   const paso = pasos[indice];
 
-  // El catálogo público sirve igual con o sin sesión, y dice qué servicios se pueden reservar.
   useEffect(() => {
     listarCatalogo()
       .then((lista) => {
         setServicios(lista);
-        // Un ?servicio= que no existe o no se puede reservar: se empieza eligiendo el servicio.
         if (servicioInicial && !lista.some((s) => s.idServicio === servicioInicial && s.reservable)) {
           setIndice(0);
           setValores((v) => ({ ...v, servicioId: '' }));
         }
       })
       .catch((err) => setErrorGeneral(obtenerError(err).mensaje));
-    // Solo al montar: servicioInicial viene de la URL al abrir la página.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Barberos habilitados para el servicio elegido (CU17).
   useEffect(() => {
     if (!valores.servicioId) return;
     let vigente = true;
@@ -222,7 +203,6 @@ export default function SolicitudCitaForm({ servicioInicial, invitado = false, o
     };
   }, [valores.servicioId, fuentes]);
 
-  // CU10 para cada día de la fila: cuántas horas libres tiene el barbero.
   const { dias, cargando: buscandoDias } = useDiasDisponibles(
     paso === 'fecha' && valores.servicioId && valores.empleadoId
       ? {
@@ -302,11 +282,9 @@ export default function SolicitudCitaForm({ servicioInicial, invitado = false, o
       const { mensaje: mensajeBackend, campos } = obtenerError(err);
       setErrorGeneral(mensajeBackend);
       if (campos.nombre || campos.telefono) {
-        // Nombre o teléfono inválidos (o de un cliente con cuenta): se vuelve a ese paso.
         setErroresContacto({ nombre: campos.nombre, telefono: campos.telefono });
         setIndice(pasos.indexOf('datos'));
       } else {
-        // Ej.: "El barbero ya tiene una cita en ese horario": se vuelve a elegir hora con datos frescos.
         cambiar({ horaInicio: '', horaFin: '' });
         setErrorGeneral(mensajeBackend);
         setVersion((v) => v + 1);
@@ -412,6 +390,11 @@ export default function SolicitudCitaForm({ servicioInicial, invitado = false, o
                           Atiende de {b.horaEntrada} a {b.horaSalida}
                         </Typography>
                       )}
+                      {/* 👇 NUEVO: Mostramos las opiniones y promedio del barbero (CU31) 👇 */}
+                      <Box sx={{ mt: 1 }}>
+                        <OpinionesBarbero idBarbero={b.idEmpleado} />
+                      </Box>
+                      {/* 👆 FIN NUEVO 👆 */}
                     </Box>
                   </Stack>
                 </TarjetaOpcion>
