@@ -68,8 +68,8 @@ const PERFIL: OpcionMenu = { texto: 'Mi perfil', ruta: '/perfil', icono: <Accoun
 // Cada grupo conserva los permisos de sus opciones; si ninguna es visible, se oculta completo.
 const GRUPOS: GrupoMenu[] = [
   { titulo: 'House of Cut Club', icono: <CreditCardIcon />, opciones: [
-    { texto: 'Membresías y créditos', ruta: '/membresias', icono: <CreditCardIcon />, permiso: ['MEMBRESIA_GESTIONAR', 'MEMBRESIA_USAR'] },
-    { texto: 'Fidelización AI', ruta: '/fidelizacion', icono: <PeopleIcon />, permiso: 'FIDELIZACION_GESTIONAR' },
+    { texto: 'CU32 · Membresías y créditos', ruta: '/membresias', icono: <CreditCardIcon />, permiso: ['MEMBRESIA_GESTIONAR', 'MEMBRESIA_USAR'] },
+    { texto: 'CU33 · Fidelización con IA', ruta: '/fidelizacion', icono: <PeopleIcon />, permiso: 'FIDELIZACION_GESTIONAR' },
   ] },
   {
     // Agrupa las nuevas pantallas de reservas conservando sus permisos.
