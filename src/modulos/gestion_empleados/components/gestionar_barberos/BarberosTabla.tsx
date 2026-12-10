@@ -15,7 +15,7 @@ import TableRow from '@mui/material/TableRow';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import { useNavigate } from 'react-router-dom';
-import { TIPOS_CONTRATO } from '../../constants/gestionar_barberos';
+import { TIPOS_CONTRATO_LABEL } from '../../constants/gestionar_barberos';
 import type { Barbero, ServicioOpcion } from '../../types/gestionar_barberos';
 import EstadoBarberoChip from './EstadoBarberoChip';
 
@@ -108,7 +108,7 @@ export default function BarberosTabla({
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>
                     {b.turno?.nombre ?? 'Sin turno'}
                     <Typography variant="body2" color="text.secondary">
-                      {TIPOS_CONTRATO[b.tipoContrato]}
+                      {TIPOS_CONTRATO_LABEL[b.tipoContrato]}
                     </Typography>
                   </TableCell>
                   <TableCell sx={{ minWidth: 180, maxWidth: 240 }}>

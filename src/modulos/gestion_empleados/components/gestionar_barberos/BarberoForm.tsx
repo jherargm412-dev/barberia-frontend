@@ -17,7 +17,7 @@ import Typography from '@mui/material/Typography';
 import { useEffect, useState, type FormEvent } from 'react';
 import { obtenerError } from '../../../../shared/utils/obtenerError';
 import { obtenerOpcionesFormulario } from '../../api/gestionar_barberos/barberosApi';
-import { TIPOS_CONTRATO } from '../../constants/gestionar_barberos';
+import { TIPOS_CONTRATO_LABEL } from '../../constants/gestionar_barberos';
 import type { OpcionesFormularioBarbero, TipoContrato } from '../../types/gestionar_barberos';
 import {
   erroresDesdeBackend,
@@ -190,7 +190,7 @@ export default function BarberoForm({ valoresIniciales, esRegistro, textoBoton, 
           >
             {(opciones?.tiposContrato ?? []).map((t) => (
               <MenuItem key={t} value={t}>
-                {TIPOS_CONTRATO[t]}
+                {TIPOS_CONTRATO_LABEL[t]}
               </MenuItem>
             ))}
           </TextField>

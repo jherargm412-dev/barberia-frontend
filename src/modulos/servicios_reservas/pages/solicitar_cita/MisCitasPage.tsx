@@ -65,7 +65,7 @@ export default function MisCitasPage() {
       />
 
       {/* 👇 PANEL DE NOTIFICACIÓN DE RE-CORTE (CU30) 👇 */}
-      {infoRecorte && (
+      {infoRecorte && citas.some(c => c.estado === 'ATENDIDA') && (
         <Paper sx={{ 
           p: 2, 
           mb: 3, 

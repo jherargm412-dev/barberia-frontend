@@ -93,7 +93,9 @@ export interface FiltrosEmpleados {
   rol: string;
   estado: EstadoUsuario | '';
   tipoContrato: TipoContrato | '';
-  fechaNacimiento: string | null; // "YYYY-MM-DD"
+  page: number;
+  size: number;
+  fechaNacimiento?: string | null;
 }
 
 /* ============================================================
