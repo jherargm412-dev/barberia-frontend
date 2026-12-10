@@ -20,6 +20,9 @@ import { ROL_BARBERO, TIPOS_CONTRATO } from '../../constants/gestionar_barberos'
 import type { EmpleadoResumen } from '../../types/gestionar_barberos';
 import EstadoEmpleadoChip from './EstadoEmpleadoChip';
 
+// 👇 NUEVO IMPORT (CU31) 👇
+import OpinionesBarbero from '../../../servicios_reservas/components/consultar_servicios/OpinionesBarbero';
+
 interface Props {
   /** Oculta el estado vacío mientras carga o se muestra un error. */
   mostrarVacio?: boolean;
@@ -51,7 +54,7 @@ export default function EmpleadosTabla({
   return (
     <Paper elevation={0}>
       <TableContainer>
-        <Table columns={["Empleado", "Teléfono", "Rol", "Especialidad", "Contrato", "Turno", "Servicios", "Estado", "Acciones"]} sx={{ minWidth: 1000 }}>
+        <Table columns={["Empleado", "Teléfono", "Rol", "Especialidad", "Contrato", "Turno", "Servicios", "Estado", "Calificación", "Acciones"]} sx={{ minWidth: 1000 }}>
           <TableHead>
             <TableRow>
               <TableCell>Empleado</TableCell>
@@ -62,13 +65,15 @@ export default function EmpleadosTabla({
               <TableCell>Turno</TableCell>
               <TableCell align="right">Servicios</TableCell>
               <TableCell>Estado</TableCell>
+              {/* 👇 NUEVA COLUMNA 👇 */}
+              <TableCell>Calificación</TableCell>
               <TableCell align="right">Acciones</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {empleados.length === 0 && mostrarVacio && (
               <TableRow>
-                <TableCell colSpan={9} align="center"><EmptyState icon={<InboxIcon />} title="No se encontraron empleados" description="Prueba con otros filtros o vuelve a consultar más tarde." /></TableCell>
+                <TableCell colSpan={10} align="center"><EmptyState icon={<InboxIcon />} title="No se encontraron empleados" description="Prueba con otros filtros o vuelve a consultar más tarde." /></TableCell>
               </TableRow>
             )}
             {empleados.map((e) => {
@@ -87,6 +92,10 @@ export default function EmpleadosTabla({
                   <TableCell align="right">{esBarbero ? e.cantidadServicios : '—'}</TableCell>
                   <TableCell>
                     <EstadoEmpleadoChip estado={e.estado} />
+                  </TableCell>
+                  {/* 👇 NUEVA CELDA CON LAS ESTRELLAS 👇 */}
+                  <TableCell>
+                    <OpinionesBarbero idBarbero={e.idEmpleado} />
                   </TableCell>
                   <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
                     <Tooltip title="Editar">

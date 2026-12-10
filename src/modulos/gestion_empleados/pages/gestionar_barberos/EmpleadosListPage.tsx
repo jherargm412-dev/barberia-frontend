@@ -44,7 +44,6 @@ export default function EmpleadosListPage() {
       .finally(() => setCargando(false));
   }, [filtros]);
 
-  /** Cambia filtros/página; un objeto nuevo siempre vuelve a cargar (también sirve para refrescar). */
   function cambiarFiltros(nuevos: Partial<FiltrosEmpleados>) {
     setFiltros({ ...filtros, ...nuevos });
     setCargando(true);
@@ -106,7 +105,6 @@ export default function EmpleadosListPage() {
         onCambiarEstado={setPorCambiar}
       />
 
-      {/* Se monta solo mientras está abierto: cada apertura empieza con datos frescos. */}
       {conServicios && (
         <ServiciosEmpleadoDialog
           key={conServicios.idEmpleado}
