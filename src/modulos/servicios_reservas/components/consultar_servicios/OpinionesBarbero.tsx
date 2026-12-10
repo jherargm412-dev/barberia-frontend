@@ -11,19 +11,22 @@ import { obtenerPromedioBarbero, obtenerOpinionesBarbero, type Opinion } from '.
 export default function OpinionesBarbero({ idBarbero }: { idBarbero: number }) {
   const [promedio, setPromedio] = useState<number>(0);
   const [opiniones, setOpiniones] = useState<Opinion[]>([]);
+  const [error, setError] = useState('');
   const [modalAbierto, setModalAbierto] = useState(false);
 
   useEffect(() => {
     // Traemos el promedio y las opiniones al mismo tiempo
     Promise.all([
-      obtenerPromedioBarbero(idBarbero).catch(() => 0),
-      obtenerOpinionesBarbero(idBarbero).catch(() => [])
+      obtenerPromedioBarbero(idBarbero),
+      obtenerOpinionesBarbero(idBarbero)
     ]).then(([prom, ops]) => {
       setPromedio(prom);
       setOpiniones(ops);
-    });
+      setError('');
+    }).catch(() => setError('No se pudieron cargar las opiniones.')); 
   }, [idBarbero]);
 
+  if (error) return <Typography variant="caption" color="warning.main">{error}</Typography>;
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

@@ -16,6 +16,7 @@ export interface Cita {
   montoAnticipo: number;
   /** Si ya se cobró el anticipo (CU14). Solo así la cita queda Confirmada. */
   anticipoPagado: boolean;
+  cubiertaMembresia?: boolean;
   /** Solo en una cita web pendiente sin pagar: hora límite "AAAA-MM-DDTHH:mm" (Bolivia) para pagar; luego se cancela sola. */
   pagarAntesDe: string | null;
   cliente: { idCliente: number; nombre: string; telefono: string | null };

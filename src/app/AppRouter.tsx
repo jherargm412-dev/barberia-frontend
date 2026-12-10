@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+import { MembershipPage, LoyaltyPage } from '../modulos/fidelizacion/SmartPages';
 import {
   ActivarCuentaPage,
   BitacoraListPage,
@@ -94,6 +95,12 @@ export default function AppRouter() {
         {/* CU13 paso 3: tras el login, "Reservar" envía a CU12 (cliente) o CU11 (recepción). */}
         <Route path="/reservar" element={<ReservarServicioPage />} />
         <Route element={<MainLayout />}>
+          <Route element={<RequierePermiso permiso={['MEMBRESIA_GESTIONAR', 'MEMBRESIA_USAR']} />}>
+            <Route path="/membresias" element={<MembershipPage />} />
+          </Route>
+          <Route element={<RequierePermiso permiso="FIDELIZACION_GESTIONAR" />}>
+            <Route path="/fidelizacion" element={<LoyaltyPage />} />
+          </Route>
           <Route path="/" element={<InicioPage />} />
           {/* CU06: cada ruta exige el permiso de la operación que presenta. */}
           <Route element={<RequierePermiso permiso={PERMISOS_CLIENTES.CONSULTAR} />}>

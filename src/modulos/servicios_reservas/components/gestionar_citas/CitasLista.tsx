@@ -103,7 +103,7 @@ export default function CitasLista({
       opciones.push({ clave: 'confirmar', texto: 'Confirmar (cobrar anticipo)', icono: <CheckCircleIcon fontSize="small" color="success" />,
         hacer: () => onCobrarAnticipo(c) });
     }
-    if ((c.estado === 'PENDIENTE' || c.estado === 'CONFIRMADA') && tienePermiso(PERMISOS.VENTA_REGISTRAR)) {
+      if (!c.cubiertaMembresia && (c.estado === 'PENDIENTE' || c.estado === 'CONFIRMADA') && tienePermiso(PERMISOS.VENTA_REGISTRAR)) {
       opciones.push({ clave: 'venta', texto: 'Cobrar venta', icono: <PaymentsIcon fontSize="small" color="primary" />, hacer: () => onCobrarVenta(c) });
     }
     if (!esFinal(c) && tienePermiso(PERMISOS.EDITAR)) {
@@ -174,7 +174,7 @@ export default function CitasLista({
                   <Chip size="small" variant="outlined" label={ETIQUETAS_CANAL[c.canal]} />
                   {c.montoAnticipo > 0 && (
                     <Chip size="small" variant="outlined" color={c.anticipoPagado ? 'success' : 'default'}
-                      label={c.anticipoPagado ? `Anticipo ${formatearMonto(c.montoAnticipo)} pagado` : `Anticipo ${formatearMonto(c.montoAnticipo)}`} />
+                      label={c.cubiertaMembresia ? 'Cubierta con membresía' : c.anticipoPagado ? `Anticipo ${formatearMonto(c.montoAnticipo)} pagado` : `Anticipo ${formatearMonto(c.montoAnticipo)}`} />
                   )}
                   <EstadoCitaChip estado={c.estado} />
                 </Box>

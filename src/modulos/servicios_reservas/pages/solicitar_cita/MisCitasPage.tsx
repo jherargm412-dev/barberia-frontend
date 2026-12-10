@@ -118,7 +118,7 @@ export default function MisCitasPage() {
                     {formatearFecha(c.fecha)} · {c.horaInicio}–{c.horaFin}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    Anticipo {formatearMonto(c.montoAnticipo)} · {c.anticipoPagado ? 'pagado' : 'sin pagar'}
+                      {c.cubiertaMembresia ? 'Cubierta con créditos de membresía' : `Anticipo ${formatearMonto(c.montoAnticipo)} · ${c.anticipoPagado ? 'pagado' : 'sin pagar'}`}
                   </Typography>
                   {porPagar && c.pagarAntesDe && (
                     <Typography variant="body2" color="warning.main">

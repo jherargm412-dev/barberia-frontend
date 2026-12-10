@@ -38,8 +38,8 @@ export default function CalificarCitaDialog({ abierto, reservaId, onCerrar, onCa
     let mensaje = 'Error al enviar la calificación';
     
     if (typeof err === 'object' && err !== null && 'response' in err) {
-      const errorResponse = (err as { response?: { data?: { mensaje?: string } } }).response;
-      mensaje = errorResponse?.data?.mensaje || mensaje;
+      const errorResponse = (err as { response?: { data?: { mensaje?: string; message?: string } } }).response;
+      mensaje = errorResponse?.data?.message || errorResponse?.data?.mensaje || mensaje;
     } else if (err instanceof Error) {
       mensaje = err.message;
     }

@@ -70,6 +70,10 @@ const INICIO: OpcionMenu = { texto: 'Inicio', ruta: '/', icono: <HomeIcon /> };
 // Un grupo por paquete del diagrama de paquetes (7), con sus casos de uso dentro. Cada opción conserva su
 // permiso: un grupo sin opciones visibles para el rol no se muestra, y con una sola se muestra como enlace directo.
 const GRUPOS: GrupoMenu[] = [
+  { titulo: 'House of Cut Club', icono: <CreditCardIcon />, opciones: [
+    { texto: 'CU32 · Membresías y créditos', ruta: '/membresias', icono: <CreditCardIcon />, permiso: ['MEMBRESIA_GESTIONAR', 'MEMBRESIA_USAR'] },
+    { texto: 'CU33 · Fidelización con IA', ruta: '/fidelizacion', icono: <PeopleIcon />, permiso: 'FIDELIZACION_GESTIONAR' },
+  ] },
   {
     // Paquete 1: seguridad_usuarios (CU02 es el login, no tiene opción en el menú).
     titulo: 'Seguridad y usuarios', icono: <AdminPanelSettingsIcon />, opciones: [
