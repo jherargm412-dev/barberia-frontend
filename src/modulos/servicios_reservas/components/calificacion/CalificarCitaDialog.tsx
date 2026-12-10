@@ -25,7 +25,7 @@ export default function CalificarCitaDialog({ abierto, reservaId, onCerrar, onCa
   const handleGuardar = async () => {
     if (!reservaId) return;
     if (!estrellas) return setError('Por favor, selecciona una calificación');
-    
+
     setEnviando(true);
     setError('');
     try {
@@ -36,14 +36,14 @@ export default function CalificarCitaDialog({ abierto, reservaId, onCerrar, onCa
      } catch (err: unknown) {
     // Validamos que el error sea un objeto con la estructura de respuesta de Axios
     let mensaje = 'Error al enviar la calificación';
-    
+
     if (typeof err === 'object' && err !== null && 'response' in err) {
       const errorResponse = (err as { response?: { data?: { mensaje?: string; message?: string } } }).response;
       mensaje = errorResponse?.data?.message || errorResponse?.data?.mensaje || mensaje;
     } else if (err instanceof Error) {
       mensaje = err.message;
     }
-    
+
     setError(mensaje);
   }
   };
@@ -53,7 +53,7 @@ export default function CalificarCitaDialog({ abierto, reservaId, onCerrar, onCa
       <DialogTitle>Calificar Servicio</DialogTitle>
       <DialogContent dividers>
         {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-        
+
         <div style={{ textAlign: 'center', margin: '20px 0' }}>
           <Rating
             name="estrellas"
@@ -62,7 +62,7 @@ export default function CalificarCitaDialog({ abierto, reservaId, onCerrar, onCa
             size="large"
           />
         </div>
-        
+
         <TextField
           label="¿Qué tal estuvo el servicio? (opcional)"
           multiline

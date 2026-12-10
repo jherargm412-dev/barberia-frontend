@@ -18,7 +18,7 @@ import { MENSAJES_SOLICITUD } from '../../constants/solicitar_cita';
 import type { Cita } from '../../types/gestionar_citas';
 import { formatearFecha, formatearMonto } from '../../utils/gestionar_citas/citaForm';
 import { horaDe } from '../../utils/solicitar_cita/solicitudForm';
-import { http } from '../../../../shared/api/httpClient'; 
+import { http } from '../../../../shared/api/httpClient';
 import CalificarCitaDialog from '../../components/calificacion/CalificarCitaDialog';
 
 /** CU12 + CU14: las citas del cliente, para pagar el anticipo de las pendientes antes de que venzan. */
@@ -66,12 +66,12 @@ export default function MisCitasPage() {
 
       {/* 👇 PANEL DE NOTIFICACIÓN DE RE-CORTE (CU30) 👇 */}
       {infoRecorte && citas.some(c => c.estado === 'ATENDIDA') && (
-        <Paper sx={{ 
-          p: 2, 
-          mb: 3, 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: 2, 
+        <Paper sx={{
+          p: 2,
+          mb: 3,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 2,
           bgcolor: infoRecorte.necesita ? 'info.light' : 'action.hover', // Azul si necesita, gris si no
           border: 1,
           borderColor: infoRecorte.necesita ? 'info.main' : 'divider'
@@ -82,7 +82,7 @@ export default function MisCitasPage() {
               {infoRecorte.necesita ? '¡Ya es hora de tu re-corte!' : 'Recordatorio de corte'}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              {infoRecorte.necesita 
+              {infoRecorte.necesita
                 ? 'Han pasado más de 20 días desde tu último corte. ¡Agenda tu próxima cita!'
                 : `Aún no es momento de tu re-corte. Te avisaremos en ${infoRecorte.diasRestantes} días.`}
             </Typography>
@@ -128,11 +128,11 @@ export default function MisCitasPage() {
                 </Stack>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                   <EstadoCitaChip estado={c.estado} />
-                  
+
                   {c.estado === 'ATENDIDA' && (
-                    <Button 
-                      variant="outlined" 
-                      size="small" 
+                    <Button
+                      variant="outlined"
+                      size="small"
                       color="warning"
                       onClick={() => setReservaACalificar(c.idReserva)}
                     >

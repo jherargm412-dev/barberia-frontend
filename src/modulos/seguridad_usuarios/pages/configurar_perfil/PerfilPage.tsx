@@ -55,7 +55,7 @@ export default function PerfilPage() {
         <Stack spacing={3}>
           <DatosPersonalesForm perfil={perfil} onGuardado={alGuardar} />
           {perfil.empleado && <InformacionLaboral empleado={perfil.empleado} />}
-          
+
           {/* 👇 NUEVO: Si es empleado (barbero), mostramos sus calificaciones 👇 */}
           {perfil.empleado && (
             <Paper sx={{ p: 2 }}>

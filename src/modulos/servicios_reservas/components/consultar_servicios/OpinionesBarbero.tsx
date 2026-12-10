@@ -23,7 +23,7 @@ export default function OpinionesBarbero({ idBarbero }: { idBarbero: number }) {
       setPromedio(prom);
       setOpiniones(ops);
       setError('');
-    }).catch(() => setError('No se pudieron cargar las opiniones.')); 
+    }).catch(() => setError('No se pudieron cargar las opiniones.'));
   }, [idBarbero]);
 
   if (error) return <Typography variant="caption" color="warning.main">{error}</Typography>;
@@ -34,13 +34,13 @@ export default function OpinionesBarbero({ idBarbero }: { idBarbero: number }) {
         <Typography variant="body2" color="text.secondary">
           {promedio > 0 ? `${promedio.toFixed(1)} (${opiniones.length})` : 'Nuevo'}
         </Typography>
-        
+
         {opiniones.length > 0 && (
           // 👇 CAMBIADO: Ahora es un Typography (parece enlace) en lugar de un Button 👇
-          <Typography 
-            variant="caption" 
-            color="primary" 
-            sx={{ cursor: 'pointer', textDecoration: 'underline', ml: 1 }} 
+          <Typography
+            variant="caption"
+            color="primary"
+            sx={{ cursor: 'pointer', textDecoration: 'underline', ml: 1 }}
             onClick={(e) => { e.stopPropagation(); setModalAbierto(true); }}
           >
             Ver opiniones
